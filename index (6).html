@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f1">
+<title>A Little Love Letter for Mom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e8a8ad;--deep:#a95e69;--rose:#f7dfe0;--cream:#fff9f4;--ink:#59464a;--muted:#967c7e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit}
+.page{min-height:100vh;position:relative;overflow:hidden}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 22px;background:radial-gradient(circle at 15% 20%,#f9e5e2 0 7%,transparent 28%),radial-gradient(circle at 85% 75%,#f6e2df 0 8%,transparent 30%),linear-gradient(145deg,#fffaf6,#fff0ef)}
+.hero-inner{max-width:760px;position:relative;z-index:2}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--deep);font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(3rem,9vw,6.6rem);line-height:1.02;margin:22px 0 16px;color:#9e5965}
+h1 em{font-weight:500;color:#c8878e}
+.subtitle{font-size:1rem;line-height:1.8;color:var(--muted);max-width:490px;margin:0 auto 30px}
+.primary{border:0;border-radius:999px;background:var(--deep);color:white;padding:15px 25px;cursor:pointer;box-shadow:0 9px 24px #a95e6930;transition:.25s}
+.primary:hover{transform:translateY(-3px);background:#914d58}
+.flower{position:absolute;font-size:clamp(2rem,5vw,4rem);opacity:.65;animation:float 5s ease-in-out infinite;user-select:none}
+.f1{top:13%;left:9%}.f2{right:10%;top:18%;animation-delay:1s}.f3{left:13%;bottom:14%;animation-delay:2s}.f4{right:13%;bottom:12%;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.section{padding:90px 22px;max-width:920px;margin:auto;text-align:center}
+.kicker{color:var(--deep);font-size:.7rem;text-transform:uppercase;letter-spacing:.25em;font-weight:700}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);color:#9e5965;margin:13px 0 20px}
+.intro{color:var(--muted);line-height:1.8;max-width:600px;margin:0 auto}
+.envelope-wrap{margin:42px auto 0;max-width:520px}
+.envelope{position:relative;width:min(100%,460px);height:280px;margin:auto;background:#f1cfd0;border-radius:8px;box-shadow:0 18px 45px #8d59621c;cursor:pointer;perspective:900px}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#f8dedc,#e9bfc2);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3;border-radius:8px}
+.flap{position:absolute;inset:0;background:#e6b9bd;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:4}
+.seal{position:absolute;z-index:5;top:45%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#a95e69;color:#fff4f1;display:grid;place-items:center;font-size:1.35rem;transition:.4s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.letter{position:absolute;left:7%;right:7%;bottom:8px;height:88%;background:#fffdfa;padding:25px 25px 20px;text-align:left;border-radius:5px;z-index:2;transition:transform .8s cubic-bezier(.2,.8,.2,1);overflow:auto}
+.envelope.open .letter{transform:translateY(-105px)}
+.letter h3{font-family:'Playfair Display',serif;color:#a95e69;font-size:1.55rem;margin:0 0 10px}
+.letter p{font-size:.88rem;line-height:1.75;color:#725e60;margin:0 0 10px}
+.tap{font-size:.8rem;color:var(--muted);margin-top:18px}
+.note{margin:65px auto 0;max-width:700px;background:#fffdf9;border:1px solid #f2dddd;border-radius:22px;padding:34px 30px;box-shadow:0 14px 40px #a95e690c}
+.note p{line-height:1.95;color:#725e60;margin:0}
+.note .sign{font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:#a95e69;margin-top:20px}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px;text-align:left}
+.reason{background:#fffdf9;border:1px solid #f3e1df;border-radius:17px;padding:23px 20px;min-height:150px}
+.reason span{font-size:1.5rem}.reason h3{font-family:'Playfair Display',serif;color:#a95e69;font-size:1.2rem;margin:12px 0 7px}.reason p{font-size:.85rem;line-height:1.65;color:var(--muted);margin:0}
+.final{background:linear-gradient(135deg,#f9e8e5,#fff6f0);padding:85px 22px;text-align:center}
+.final h2{margin-bottom:10px}.final p{color:var(--muted);line-height:1.8}
+.big-heart{font-size:2.7rem;display:inline-block;animation:beat 1.3s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+footer{text-align:center;padding:22px;color:#a88f90;font-size:.72rem;letter-spacing:.08em;background:#fff9f4}
+.petal{position:fixed;top:-30px;z-index:10;pointer-events:none;animation:fall linear forwards;opacity:.75}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@media(max-width:650px){.section{padding:70px 20px}.reasons{grid-template-columns:1fr}.reason{min-height:unset}.envelope{height:250px}.letter{padding:19px}.envelope.open .letter{transform:translateY(-95px)}}
+</style>
+</head>
+<body>
+<main>
+<section class="page hero">
+  <span class="flower f1">🌷</span><span class="flower f2">✿</span><span class="flower f3">🌸</span><span class="flower f4">❀</span>
+  <div class="hero-inner">
+    <div class="eyebrow">A little something, made with love</div>
+    <h1>Happy<br><em>Mother’s Day</em></h1>
+    <p class="subtitle">For the woman whose love makes every ordinary day feel a little warmer. This little page is just for you, Mom.</p>
+    <button class="primary" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">A letter for you <span aria-hidden="true">♡</span></button>
+  </div>
+</section>
+
+<section class="section" id="letter-section">
+  <div class="kicker">Open when you're ready</div>
+  <h2>To my dearest Mom</h2>
+  <p class="intro">There are so many things I want to say, and sometimes a simple “thank you” just doesn’t feel big enough.</p>
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter" onclick="toggleLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLetter()}">
+      <div class="letter">
+        <h3>Dear Mom,</h3>
+        <p>Thank you for loving me in a million little ways, even the ones I don't always notice or know how to put into words.</p>
+        <p>Thank you for your patience, your care, your advice, and for always trying your best. I may not say it every day, but I appreciate you more than you know.</p>
+        <p>I hope life gives you the same kindness and warmth that you have given me. You deserve to feel loved, celebrated, and appreciated—not just today, but every day.</p>
+        <p>I'm so lucky that I get to call you my mom. I love you endlessly. ♡</p>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;color:#a95e69">With all my love.</p>
+      </div>
+      <div class="flap"></div><div class="seal">♡</div>
+    </div>
+    <div class="tap">Tap the envelope to open your letter ♡</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:15px">
+  <div class="kicker">A few things I hope you know</div>
+  <h2>Because you mean so much</h2>
+  <div class="reasons">
+    <article class="reason"><span>🌷</span><h3>Your kindness</h3><p>You make people feel cared for in ways that words can't always explain.</p></article>
+    <article class="reason"><span>☁️</span><h3>Your strength</h3><p>Even on difficult days, you keep showing up with so much love.</p></article>
+    <article class="reason"><span>♡</span><h3>Your love</h3><p>It's in the little things, the reminders, and all the ways you look after me.</p></article>
+  </div>
+  <div class="note">
+    <p>“I know I’m not always the best at expressing how I feel, and I might not say thank you as often as I should. But please know that your love means the world to me. No matter how old I get, a part of me will always need my mom.”</p>
+    <div class="sign">I love you, always.</div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="big-heart">♡</div>
+  <div class="kicker">Today and every day</div>
+  <h2>You're loved more<br>than you know.</h2>
+  <p>Wishing you a day as lovely, gentle, and special as you are.</p>
+  <p style="font-family:'Playfair Display',serif;font-style:italic;color:#a95e69;font-size:1.2rem">Happy Mother’s Day, Mom. 🌸</p>
+  <button class="primary" onclick="makeItBloom()">Send a little love ♡</button>
+  <p id="bloom-message" aria-live="polite" style="min-height:25px;margin-top:15px"></p>
+</section>
+</main>
+<footer>MADE WITH LOVE · FOR MOM ♡</footer>
+<script>
+function toggleLetter(){document.getElementById('envelope').classList.toggle('open')}
+function makeItBloom(){
+  const symbols=['🌸','🌷','♡','✿','🌼'];
+  for(let i=0;i<24;i++){
+    const p=document.createElement('span');p.className='petal';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    p.style.left=Math.random()*100+'vw';p.style.fontSize=(14+Math.random()*18)+'px';p.style.animationDuration=(4+Math.random()*4)+'s';p.style.animationDelay=(Math.random()*1.2)+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),9000);
+  }
+  document.getElementById('bloom-message').textContent='A little reminder: you are so, so loved. ♡';
+}
+</script>
+</body>
+</html>
